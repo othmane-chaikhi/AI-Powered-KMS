@@ -1,0 +1,389 @@
+BC SKILLS
+Document de Conception
+Conception du Projet
+AI Knowledge Management Platform
+Titre :
+Conception et QA d’une Plateforme IA de “Knowledge Management” :
+Apprentissage d’Agent Virtuel et Génération Automatique de
+Documentation en Ligne
+Réalisé par : Othmane Chaikhi
+Date : 29/03/2026
+29 mars 2026
+
+
+--- PAGE BREAK ---
+
+Table des matières
+1
+Introduction du projet
+3
+1.1
+Contexte et compréhension du projet . . . . . . . . . . . . . . . . . . . . .
+3
+1.2
+Compréhension technique du problème . . . . . . . . . . . . . . . . . . . .
+3
+1.2.1
+Flux d’ingestion documentaire . . . . . . . . . . . . . . . . . . . . .
+3
+1.2.2
+Flux d’interrogation (RAG) . . . . . . . . . . . . . . . . . . . . . .
+4
+2
+Solution proposée
+5
+2.1
+Vision générale
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+2.2
+Apports de la solution
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+3
+Architecture du système
+6
+3.1
+Vue d’ensemble . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+3.2
+Diagramme d’architecture
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.3
+Description des composants
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.3.1
+Frontend / Swagger UI . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.3.2
+FastAPI Gateway . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.3.3
+Auth & Security
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.3.4
+Document Management
+. . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.3.5
+Ingestion Pipeline . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+3.3.6
+Vector Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+3.3.7
+RAG Chat Engine
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+3.3.8
+Documentation Generator . . . . . . . . . . . . . . . . . . . . . . .
+8
+3.3.9
+PostgreSQL / SQLite . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+3.3.10 Qdrant Vector DB
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+3.3.11 OpenAI LLM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+4
+Diagrammes UML
+9
+4.1
+Diagramme de cas d’utilisation
+. . . . . . . . . . . . . . . . . . . . . . . .
+9
+4.1.1
+Version simple . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+4.1.2
+Version complète . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+4.2
+Diagramme de classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+4.3
+Diagrammes de séquence . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+4.3.1
+Diagramme de séquence – Ingestion documentaire . . . . . . . . . .
+12
+1
+
+
+--- PAGE BREAK ---
+
+Conception du Projet – AI KMS
+TABLE DES MATIÈRES
+5
+Analyse de conception
+14
+5.1
+Justification des choix techniques . . . . . . . . . . . . . . . . . . . . . . .
+14
+5.2
+Compréhension du cœur du projet . . . . . . . . . . . . . . . . . . . . . . .
+14
+6
+Conclusion
+15
+2
+
+
+--- PAGE BREAK ---
+
+Chapitre 1
+Introduction du projet
+1.1
+Contexte et compréhension du projet
+Dans un environnement professionnel moderne, les entreprises produisent et utilisent
+une grande quantité de documents tels que des fichiers PDF, des rapports, des guides tech-
+niques ou encore des bases de connaissances internes. Cependant, ces informations sont
+souvent dispersées, difficiles à exploiter et peu accessibles de manière rapide et intelligente.
+À travers ce projet, j’ai compris que le principal défi n’est pas uniquement de stocker les
+documents, mais surtout de transformer ces données non structurées en une connaissance
+exploitable, accessible en temps réel par les utilisateurs.
+L’objectif du projet est donc de concevoir une plateforme intelligente capable de :
+– centraliser les documents ;
+– extraire leur contenu ;
+– structurer la connaissance ;
+– permettre une recherche intelligente ;
+– fournir des réponses automatiques via un agent IA.
+1.2
+Compréhension technique du problème
+Après analyse, j’ai identifié que le cœur du projet ne réside pas simplement dans la
+création d’un chatbot, mais dans la mise en place d’une chaîne complète de traitement de
+la connaissance.
+Le système repose sur deux flux principaux :
+1.2.1
+Flux d’ingestion documentaire
+Ce flux transforme les documents en données exploitables :
+3
+
+
+--- PAGE BREAK ---
+
+Conception du Projet – AI KMS
+CHAPITRE 1. INTRODUCTION DU PROJET
+Upload →Extraction →Nettoyage →Chunking →Embeddings →Stockage
+vectoriel
+1.2.2
+Flux d’interrogation (RAG)
+Ce flux permet à l’utilisateur de poser des questions :
+Question →Recherche sémantique →Récupération du contexte →
+Génération de réponse
+Cette approche repose sur la technique RAG (Retrieval Augmented Genera-
+tion), qui permet d’utiliser les documents comme source dynamique de connaissance
+sans entraîner un modèle IA à chaque mise à jour.
+4
+
+
+--- PAGE BREAK ---
+
+Chapitre 2
+Solution proposée
+2.1
+Vision générale
+Pour répondre aux besoins identifiés, une architecture modulaire a été proposée afin
+d’assurer la clarté de conception, la maintenabilité, ainsi que l’évolutivité du système.
+La solution repose sur :
+– un backend FastAPI pour la gestion des services ;
+– une base relationnelle PostgreSQL / SQLite pour les données métier ;
+– une base vectorielle Qdrant pour la recherche sémantique ;
+– des modèles d’embeddings et un LLM pour le traitement intelligent ;
+– un pipeline d’ingestion pour transformer les documents en connaissances exploi-
+tables.
+2.2
+Apports de la solution
+Cette solution permet :
+– une mise à jour dynamique de la connaissance ;
+– une recherche intelligente basée sur le sens ;
+– une interaction naturelle avec les utilisateurs ;
+– une génération automatique de documentation ;
+– une architecture modulaire favorable à l’évolution future du système.
+5
+
+
+--- PAGE BREAK ---
+
+Chapitre 3
+Architecture du système
+3.1
+Vue d’ensemble
+L’architecture proposée est organisée en plusieurs couches afin de séparer clairement
+les responsabilités du système :
+– Couche présentation : Frontend / Swagger UI ;
+– Couche services : FastAPI Gateway, Auth & Security, Document Management,
+RAG Chat Engine, Documentation Generator ;
+– Couche données et intelligence : Ingestion Pipeline, Vector Search, OpenAI
+LLM, PostgreSQL/SQLite, Qdrant Vector DB.
+6
+
+
+--- PAGE BREAK ---
+
+Conception du Projet – AI KMS
+CHAPITRE 3. ARCHITECTURE DU SYSTÈME
+3.2
+Diagramme d’architecture
+Figure 3.1 – Architecture globale de la plateforme AI KMS
+3.3
+Description des composants
+3.3.1
+Frontend / Swagger UI
+Cette couche représente le point d’entrée utilisateur. Elle permet de tester les API,
+téléverser des documents et interagir avec l’agent IA.
+3.3.2
+FastAPI Gateway
+Il s’agit du point central du backend. Il orchestre les différents services métiers et
+assure la communication entre les modules.
+3.3.3
+Auth & Security
+Ce module gère l’authentification, les autorisations et la sécurisation des accès au
+système.
+3.3.4
+Document Management
+Ce composant gère le téléversement, le stockage logique, les métadonnées et la gestion
+des documents.
+7
+
+
+--- PAGE BREAK ---
+
+Conception du Projet – AI KMS
+CHAPITRE 3. ARCHITECTURE DU SYSTÈME
+3.3.5
+Ingestion Pipeline
+Ce pipeline traite les documents selon les étapes suivantes :
+Upload →Extract →Chunk →Embed →Store
+3.3.6
+Vector Search
+Ce module assure la recherche sémantique au sein des chunks indexés dans la base
+vectorielle.
+3.3.7
+RAG Chat Engine
+Il implémente le mécanisme de question/réponse basé sur la récupération de contexte
+documentaire.
+3.3.8
+Documentation Generator
+Ce module permet la génération automatique de résumés, FAQ et guides à partir des
+documents ou du contexte récupéré.
+3.3.9
+PostgreSQL / SQLite
+Ces bases servent à stocker les données métier : utilisateurs, documents, historique des
+chats, etc.
+3.3.10
+Qdrant Vector DB
+Qdrant stocke les embeddings des documents et permet la recherche par similarité
+vectorielle.
+3.3.11
+OpenAI LLM
+Le modèle de langage est utilisé pour produire des réponses intelligentes et générer de
+la documentation contextuelle.
+8
+
+
+--- PAGE BREAK ---
+
+Chapitre 4
+Diagrammes UML
+4.1
+Diagramme de cas d’utilisation
+Le diagramme de cas d’utilisation permet d’identifier les acteurs du système et leurs
+interactions avec les principales fonctionnalités proposées par la plateforme.
+9
+
+
+--- PAGE BREAK ---
+
+Conception du Projet – AI KMS
+CHAPITRE 4. DIAGRAMMES UML
+4.1.1
+Version simple
+Figure 4.1 – Diagramme de cas d’utilisation – version simple
+10
+
+
+--- PAGE BREAK ---
+
+Conception du Projet – AI KMS
+CHAPITRE 4. DIAGRAMMES UML
+4.1.2
+Version complète
+Figure 4.2 – Diagramme de cas d’utilisation – version complète
+11
+
+
+--- PAGE BREAK ---
+
+Conception du Projet – AI KMS
+CHAPITRE 4. DIAGRAMMES UML
+4.2
+Diagramme de classes
+Le diagramme de classes représente la structure statique du système, les entités prin-
+cipales ainsi que les relations entre elles. Il permet de modéliser l’organisation interne de
+la plateforme.
+Figure 4.3 – Diagramme de classes du système
+4.3
+Diagrammes de séquence
+Les diagrammes de séquence permettent de représenter le comportement dynamique
+du système à travers des scénarios précis.
+4.3.1
+Diagramme de séquence – Ingestion documentaire
+Ce diagramme montre les différentes étapes suivies lorsqu’un document est téléversé
+et préparé pour l’indexation sémantique.
+12
+
+
+--- PAGE BREAK ---
+
+Conception du Projet – AI KMS
+CHAPITRE 4. DIAGRAMMES UML
+Figure 4.4 – Diagramme de séquence – ingestion documentaire
+13
+
+
+--- PAGE BREAK ---
+
+Chapitre 5
+Analyse de conception
+5.1
+Justification des choix techniques
+Les choix technologiques ont été guidés par trois critères principaux :
+– Compatibilité avec l’écosystème IA : Python, FastAPI, LangChain, OpenAI ;
+– Séparation des responsabilités : architecture modulaire avec services distincts ;
+– Scalabilité et maintenabilité : stockage relationnel pour les données métier et
+base vectorielle pour la recherche sémantique.
+5.2
+Compréhension du cœur du projet
+Ce projet ne consiste pas uniquement à développer un chatbot. Le point central est la
+transformation de documents non structurés en une base de connaissance exploitable par
+l’intelligence artificielle.
+Ainsi, la qualité du système dépend principalement de :
+– la qualité de l’ingestion documentaire ;
+– la qualité du découpage en chunks ;
+– la pertinence de la recherche vectorielle ;
+– la capacité du LLM à exploiter correctement le contexte récupéré.
+14
+
+
+--- PAGE BREAK ---
+
+Chapitre 6
+Conclusion
+Ce document de conception a permis de formaliser la compréhension fonctionnelle
+et technique du projet AI Knowledge Management Platform. L’architecture pro-
+posée offre une base claire, modulaire et évolutive pour répondre aux enjeux de gestion
+intelligente de la connaissance.
+L’intégration d’un pipeline d’ingestion, d’une base vectorielle et d’un moteur RAG
+permet de construire une solution moderne capable de centraliser la connaissance, d’en
+faciliter l’accès et d’automatiser la production documentaire.
+Fin du document
+15
+
+
+--- PAGE BREAK ---
+
